@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة الاتصال الشخصية</title>
+    
+    <!-- قسم CSS - التصميم بالكامل موجود هنا -->
+    <style>
+        /* 1. المتغيرات والتنسيقات الأساسية */
+        :root {
+            --primary-color: #4F46E5; /* أزرق نيلي جذاب */
+            --text-color: #1F2937; /* رمادي داكن للنصوص */
+            --background-color: #F3F4F6; /* خلفية فاتحة */
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --font-family: 'Arial', 'Tahoma', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 2. تنسيق الجسم (Body) وتفعيل الاتجاه من اليمين لليسار (RTL) */
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl; /* مهم لدعم اللغة العربية */
+        }
+
+        /* 3. حاوية بطاقة الاتصال */
+        .contact-card {
+            width: 100%;
+            max-width: 420px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 4. تنسيق الصورة */
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        /* 5. تنسيق الاسم والدور */
+        .name {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .role {
+            font-size: 1.1rem;
+            color: #6B7280; /* رمادي متوسط */
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #E5E7EB; /* خط فاصل خفيف */
+        }
+
+        /* 6. قائمة معلومات الاتصال */
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: right; /* محاذاة لليمين */
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        /* تنسيق الأيقونات (باستخدام رموز تعبيرية بسيطة كمثال) */
+        .icon {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-right: 10px; /* المسافة بين الأيقونة والنص في RTL */
+            margin-left: 0; /* إلغاء أي مسافة يسار */
+            line-height: 1; /* ضبط ارتفاع السطر للأيقونة */
+        }
+
+        .contact-item .label {
+            font-weight: 500;
+            color: var(--text-color);
+            min-width: 60px;
+        }
+
+        .contact-item a, .contact-item span {
+            font-size: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+            flex-grow: 1;
+            text-align: right;
+            word-break: break-all; /* لمنع تجاوز النصوص الطويلة */
+        }
+        
+        .contact-item a:hover {
+            color: #4338CA;
+            text-decoration: underline;
+        }
+
+        /* 7. التعديلات التجاوبية (لشاشات الهاتف) */
+        @media (max-width: 600px) {
+            .contact-card {
+                padding: 20px;
+            }
+            .name {
+                font-size: 1.7rem;
+            }
+            .role {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<!-- قسم HTML - هيكل صفحة الويب -->
+<body>
+
+    <div class="contact-card">
+        
+        <!-- الصورة الشخصية -->
+        <img 
+            src="file:///D:/Malek%20AHMED/Malek/Malek%202024/99.JPG" 
+            alt="صورة شخصية احترافية" 
+            class="profile-photo"
+        >
+
+        <!-- الاسم -->
+        <h1 class="name"> Malek Ahmed  </h1>
+        <p class="role"> Programmer </p>
+
+        <!-- معلومات الاتصال -->
+        <ul class="contact-info">
+            
+            <!-- الاسم (كبيانات ثابتة) -->
+            <li class="contact-item">
+                <span class="icon">👤</span>
+                <span class="label">Name:</span>
+                <span class="value">Malek Ahmed Ibrahim Matloup</span>
+            </li>
+
+            <!-- الهاتف -->
+            <li class="contact-item">
+                <span class="icon">📞</span>
+                <span class="label">Phone:</span>
+                <!-- استبدل الرقم والرابط برقمك -->
+                <a href="tel:01097602951">
+                    01097602951
+                </a>
+            </li>
+
+            <!-- البريد الإلكتروني -->
+            <li class="contact-item">
+                <span class="icon">📧</span>
+                <span class="label">E-Mail:</span>
+                <!-- استبدل البريد والرابط ببريدك -->
+                <a href="mailto:malekmatloup866@gmail.com">
+                    malekmatloup866@gmail.com
+                </a>
+            </li>
+            
+            <li class="contact-item">
+                <span class="icon">📧</span>
+                <span class="label">E-Mail 2:</span>
+                <!-- استبدل البريد والرابط ببريدك -->
+                <a href="mailto:malekmatloup13@gmail.com">
+                    malekmatloup13@gmail.com
+                </a>
+            </li>
+            
+            <!-- مثال إضافي: الموقع -->
+            <li class="contact-item">
+                <span class="icon">📍</span>
+                <span class="label">Location:</span>
+                <span> Egypt, Cairo, 15 may </span>
+            </li>
+            
+        </ul>
+
+    </div>
+
+</body>
+</html>
